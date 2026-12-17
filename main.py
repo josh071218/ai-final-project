@@ -91,6 +91,20 @@ def 분석하고_출력하기(남김, 설정):
     else:
         print("전체 평균: 분석할 행이 없습니다")
 
+def 결과_내보내기(남김, 경로="가계부_분석결과.csv"):
+    """분류별 합계, 건수, 최댓값을 CSV 파일로 저장한다."""
+    묶음 = 묶기(남김)
+
+    with open(경로, "w", newline="", encoding="utf-8-sig") as f:
+        작성기 = csv.writer(f)
+        작성기.writerow(["분류", "합계", "건수", "최댓값"])
+
+        for 분류 in sorted(묶음):
+            합계, 건수, 최댓값 = 묶음[분류]
+            작성기.writerow([분류, 합계, 건수, 최댓값])
+
+    return 경로
+
 
 def main():
     설정 = config.설정()
@@ -106,7 +120,9 @@ def main():
         " · ".join("%s %d" % (k, v) for k, v in 버림.items())))
 
     분석하고_출력하기(남김, 설정)
-
+    
+    저장경로 = 결과_내보내기(남김)
+    print("분석 결과 저장 완료:", 저장경로)
 
 if __name__ == "__main__":
     main()
